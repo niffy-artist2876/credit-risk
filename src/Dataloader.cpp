@@ -1,6 +1,6 @@
 #include "../include/Dataloader.hpp"
 #include "../include/Borrower.hpp"
-#include "../include/Matrix.hpp";
+#include "../include/Matrix.hpp"
 #include <fstream>
 #include <sstream>
 #include <vector>
@@ -17,6 +17,7 @@ Matrix Dataloader::loadTransitionMatrix(const std::string& filepath){
     while(std::getline(transMatrix, line)){
         std::stringstream ss(line);
         while(std::getline(ss, token, ',')){
+            if (!token.empty() && token.back() == '\r') token.pop_back();
             row.push_back(std::stod(token));
         }
         matrix.push_back(row);
@@ -28,6 +29,7 @@ Matrix Dataloader::loadTransitionMatrix(const std::string& filepath){
             res.at(i, j) = matrix[i][j];
         }
     }
+    res.normalizeRows();
     return res;
     
 }

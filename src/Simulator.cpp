@@ -39,7 +39,8 @@ void Simulator::run(int periods, const std::string& result_filepath) const{
     std::cout << "-----------------------------------------" << "\n";
     csv_file << "-----------------------------------------\n";
 
-    std::cout << "Total EL:        " << totalEL << "\n";
-    csv_file << "Total EL:        " << totalEL << "\n";
+    
+    std::cout << "Total Expected Loss:        " << std::fixed << std::setprecision(2) << totalEL << "\n";
+    csv_file << "Total Expected Loss:        "  << std::fixed << std::setprecision(2) << totalEL << "\n";
 
 }
